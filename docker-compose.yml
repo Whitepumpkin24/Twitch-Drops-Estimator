@@ -1,0 +1,12 @@
+services:
+  drops-bot:
+    build: .
+    container_name: drops-bot
+    restart: unless-stopped
+    env_file: .env
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
